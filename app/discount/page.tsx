@@ -14,7 +14,8 @@ import { Suspense, useEffect } from "react";
 import { z } from "zod/v4";
 
 function Discount() {
-	const searchParams = useSearchParams();
+        const searchParams = useSearchParams();
+        const searchParamsString = searchParams.toString();
 	const {
 		status,
 		journeys,
@@ -35,8 +36,8 @@ function Discount() {
 	} = useDiscountAnalysis();
 
 	// Effects
-	useEffect(() => {
-		const initializeFlow = async () => {
+        useEffect(() => {
+                const initializeFlow = async () => {
 			try {
 				const urlFromParams = searchParams.get("url");
 				if (!urlFromParams) {
@@ -110,8 +111,8 @@ function Discount() {
 			}
 		};
 
-		initializeFlow();
-	}, [searchParams, analyzeSplitOptions]);
+                initializeFlow();
+        }, [searchParamsString, analyzeSplitOptions]);
 
 	// Computed values
 	const getStatusMessage = () => {
